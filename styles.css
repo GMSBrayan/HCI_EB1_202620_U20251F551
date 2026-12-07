@@ -1,0 +1,555 @@
+/* =========================================================
+   ESTILOS BASE, LAYOUT RESPONSIVE Y COMPONENTES SIN JS
+   Paleta estricta: 60% Blanco, 30% Gris, 10% Verde
+   ========================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading);
+  color: var(--text);
+  background: var(--bg);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Accesibilidad: saltar al contenido y solo lectores de pantalla */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  z-index: 1000;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.sr-only,
+.tab-input,
+.mode-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Contenedor */
+.container {
+  width: min(100% - 2rem, var(--container));
+  margin-inline: auto;
+}
+
+/* Encabezado y navegación (30% gris suave) */
+.site-header {
+  background: var(--surface-alt);
+  border-bottom: 2px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: 0.9rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  border: 2px solid transparent;
+}
+
+.nav-link:hover {
+  background: var(--surface-muted);
+}
+
+.nav-link[aria-current="page"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Hero / Cabecera de página */
+.hero {
+  padding-block: var(--space-4) var(--space-3);
+}
+
+.hero-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-left: 8px solid var(--accent);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  box-shadow: var(--shadow);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border: 1px solid #86efac;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.65rem, 3vw, var(--text-2xl));
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.3rem, 2.2vw, var(--text-xl));
+  line-height: 1.25;
+}
+
+h3 {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-lg);
+}
+
+p {
+  margin: 0 0 0.9rem;
+  color: var(--text-muted);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Grids y tarjetas */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: var(--space-3);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: var(--space-3);
+}
+
+.card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.card-accent-saludable { border-top: 6px solid var(--accent); }
+.card-accent-trabajo   { border-top: 6px solid #4b5563; }
+.card-accent-mayores   { border-top: 6px solid #111827; }
+
+/* Botones y badges */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--touch-min);
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: var(--text-base);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--accent-dark);
+  border-color: var(--accent);
+}
+
+.btn-outline:hover {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.btn-danger {
+  background: #111827;
+  border-color: #111827;
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.badge-ok     { background: var(--ok-bg);   color: var(--ok-text);   border-color: #86efac; }
+.badge-warn   { background: var(--warn-bg); color: var(--warn-text); border-color: #9ca3af; }
+.badge-danger { background: #111827;        color: #ffffff;          border-color: #111827; }
+
+/* =========================================================
+   PESTAÑAS INTERACTIVAS EN CSS PURO (ANTES / DURANTE / AL LLEGAR)
+   ========================================================= */
+.journey-section {
+  padding-block: var(--space-2) var(--space-5);
+}
+
+.tab-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: var(--space-3);
+}
+
+.tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: calc(var(--touch-min) + 12px);
+  padding: 0.85rem 1rem;
+  background: var(--surface-alt);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-weight: 800;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.tab-btn small {
+  font-weight: 500;
+  font-size: var(--text-sm);
+  opacity: 0.9;
+}
+
+.tab-btn:hover {
+  border-color: var(--accent);
+}
+
+/* Estado activo de pestañas (10% Verde) */
+#tab-antes:checked ~ .tab-bar label[for="tab-antes"],
+#tab-durante:checked ~ .tab-bar label[for="tab-durante"],
+#tab-llegada:checked ~ .tab-bar label[for="tab-llegada"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Foco por teclado en pestañas */
+#tab-antes:focus-visible ~ .tab-bar label[for="tab-antes"],
+#tab-durante:focus-visible ~ .tab-bar label[for="tab-durante"],
+#tab-llegada:focus-visible ~ .tab-bar label[for="tab-llegada"] {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+#tab-antes:checked ~ .panel-antes,
+#tab-durante:checked ~ .panel-durante,
+#tab-llegada:checked ~ .panel-llegada {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Selector secundario en Perfil 1 (Caminata vs Bicicleta) */
+.mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: var(--space-2);
+}
+
+.mode-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#modo-caminata:checked ~ .mode-bar label[for="modo-caminata"],
+#modo-bici:checked ~ .mode-bar label[for="modo-bici"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+#modo-caminata:focus-visible ~ .mode-bar label[for="modo-caminata"],
+#modo-bici:focus-visible ~ .mode-bar label[for="modo-bici"] {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.mode-panel { display: none; }
+#modo-caminata:checked ~ .panel-caminata,
+#modo-bici:checked ~ .panel-bici {
+  display: block;
+}
+
+/* Métricas, listas y mapas esquemáticos */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+}
+
+.kpi-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem;
+}
+
+.kpi-value {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+.kpi-label {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.step-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.step-list li {
+  background: var(--surface-alt);
+  border-left: 5px solid var(--accent);
+  padding: 0.85rem 1rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text);
+}
+
+.progress-track {
+  width: 100%;
+  height: 16px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+.map-box {
+  background: var(--surface-alt);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+}
+
+/* Interacción nativa de confirmación sin JS (<details>) */
+details.action-feedback {
+  margin-top: 0.35rem;
+}
+
+details.action-feedback summary {
+  list-style: none;
+}
+
+details.action-feedback summary::-webkit-details-marker {
+  display: none;
+}
+
+.feedback-msg {
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 2px solid var(--accent);
+  font-weight: 600;
+}
+
+.feedback-alert {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 2px solid #111827;
+}
+
+/* Barra de ayuda especial para Personas Mayores */
+.help-banner {
+  background: var(--surface-alt);
+  border: 2px solid var(--border);
+  border-left: 8px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.help-banner p {
+  color: var(--text);
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Pie de página */
+.site-footer {
+  background: var(--surface-alt);
+  border-top: 2px solid var(--border);
+  padding-block: var(--space-3);
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Responsive móvil */
+@media (max-width: 780px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .tab-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Preferencia de movimiento reducido (WCAG) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

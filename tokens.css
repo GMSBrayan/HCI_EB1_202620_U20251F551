@@ -1,0 +1,83 @@
+/* =========================================================
+   DESIGN TOKENS - CIUDAD EN MOVIMIENTO
+   Regla cromática 60-30-10:
+   - 60% Blanco (#ffffff): fondos y respiro visual
+   - 30% Gris   (#f3f4f6 a #111827): estructura, tarjetas, bordes y texto
+   - 10% Verde  (#15803d / #14532d): acciones primarias, estado activo y foco
+   ========================================================= */
+:root {
+  /* Tipografía */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --text-base: 1rem;
+  --text-sm: 0.9rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.6rem;
+  --text-2xl: 2.1rem;
+  --leading: 1.55;
+
+  /* 60% BLANCO (Dominante) */
+  --bg: #ffffff;
+  --surface: #ffffff;
+
+  /* 30% GRIS (Secundario y estructura) */
+  --surface-alt: #f3f4f6;     /* Gris muy claro para bloques y KPIs */
+  --surface-muted: #e5e7eb;   /* Gris suave para barras y divisores */
+  --border: #d1d5db;          /* Gris medio para bordes */
+  --text-muted: #4b5563;      /* Gris oscuro para texto secundario (contraste 7.5:1) */
+  --text: #111827;            /* Gris carbón para texto principal (contraste 17.7:1) */
+
+  /* 10% VERDE (Acento funcional) */
+  --accent: #15803d;          /* Verde institucional (contraste 5.0:1 con blanco) */
+  --accent-dark: #14532d;     /* Verde profundo para hover y modo AAA (9.4:1) */
+  --accent-soft: #ecfdf5;     /* Tinte verde sutil para badges */
+  --on-accent: #ffffff;
+  --focus-ring: #14532d;
+
+  /* Estados mapeados a la paleta 60-30-10 */
+  --ok-bg: #ecfdf5;
+  --ok-text: #14532d;
+  --warn-bg: #f3f4f6;
+  --warn-text: #1f2937;
+  --danger-bg: #e5e7eb;
+  --danger-text: #111827;
+
+  /* Escala espacial (base 8px) */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+
+  /* Forma y ergonomía (Ley de Fitts) */
+  --radius: 14px;
+  --radius-sm: 8px;
+  --touch-min: 46px;
+  --shadow: 0 2px 10px rgba(17, 24, 39, 0.06);
+  --container: 1080px;
+}
+
+/* Perfil 1: Ruta Saludable (Caminata / Bicicleta) */
+body.theme-saludable {
+  --accent: #15803d;
+}
+
+/* Perfil 2: Salida del Trabajo (Rapidez y escaneo rápido) */
+body.theme-trabajo {
+  --accent: #166534;
+  --border: #9ca3af;
+}
+
+/* Perfil 3: Personas Mayores (WCAG AAA, tipografía ampliada y áreas táctiles grandes) */
+body.theme-mayores {
+  --accent: #14532d;          /* Contraste 9.4:1 */
+  --text: #030712;            /* Contraste casi puro */
+  --text-muted: #1f2937;
+  --border: #6b7280;          /* Bordes muy definidos para distinguir áreas */
+  --text-base: 1.2rem;
+  --text-sm: 1.05rem;
+  --text-lg: 1.4rem;
+  --text-xl: 1.85rem;
+  --text-2xl: 2.3rem;
+  --leading: 1.68;
+  --touch-min: 56px;
+}

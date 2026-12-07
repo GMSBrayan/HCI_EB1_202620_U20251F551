@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciudad en Movimiento | Experiencia Integral UX/UI</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">CM</span>
+        <span>Ciudad en Movimiento</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html" aria-current="page">Inicio</a></li>
+          <li><a class="nav-link" href="ruta-saludable.html">Ruta Saludable</a></li>
+          <li><a class="nav-link" href="salida-trabajo.html">Salida del Trabajo</a></li>
+          <li><a class="nav-link" href="personas-mayores.html">Personas Mayores</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="container">
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="hero-card hero-grid">
+        <div>
+          <span class="eyebrow">Movilidad urbana centrada en las personas</span>
+          <h1 id="titulo-principal">Te acompañamos antes de salir, durante el recorrido y al llegar a tu destino</h1>
+          <p>
+            Elige tu perfil de movilidad para adaptar la interfaz, la información y las alertas a tus necesidades reales.
+          </p>
+          <div class="badge-row" aria-label="Etapas del viaje">
+            <span class="badge">1. Antes: Planificación</span>
+            <span class="badge badge-ok">2. Durante: Acompañamiento</span>
+            <span class="badge">3. Al llegar: Cierre seguro</span>
+          </div>
+        </div>
+        <div class="map-box">
+          <img src="assets/img/hero-ciudad.svg" alt="Esquema del viaje integral en ciudad: Antes, Durante y Al llegar">
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-perfiles">
+      <h2 id="titulo-perfiles">Selecciona tu experiencia</h2>
+      <div class="grid-3">
+
+        <article class="card card-accent-saludable">
+          <span class="badge badge-ok">Perfil 1 · Bienestar</span>
+          <h3>Ruta Saludable</h3>
+          <p>
+            Para quienes buscan trayectos con áreas verdes, buena calidad de aire y decidir entre <strong>caminata</strong> o <strong>bicicleta</strong>.
+          </p>
+          <ul class="step-list">
+            <li><strong>Antes:</strong> Compara caminata vs. bici y nivel de esfuerzo.</li>
+            <li><strong>Durante:</strong> Ciclovías, parques y puntos de hidratación.</li>
+            <li><strong>Al llegar:</strong> Resumen de km, tiempo y CO₂ evitado.</li>
+          </ul>
+          <a class="btn" href="ruta-saludable.html">Entrar a Ruta Saludable</a>
+        </article>
+
+        <article class="card card-accent-trabajo">
+          <span class="badge badge-warn">Perfil 2 · Eficiencia</span>
+          <h3>Salida del Trabajo</h3>
+          <p>
+            Para quienes salen de su jornada laboral y necesitan llegar a su destino sin pérdida de tiempo ni sobrecarga visual.
+          </p>
+          <ul class="step-list">
+            <li><strong>Antes:</strong> Destinos frecuentes en 1 toque y alertas de tráfico.</li>
+            <li><strong>Durante:</strong> ETA en grande, desvío rápido y próxima conexión.</li>
+            <li><strong>Al llegar:</strong> Confirmación de hora real vs. estimada.</li>
+          </ul>
+          <a class="btn" href="salida-trabajo.html">Entrar a Salida del Trabajo</a>
+        </article>
+
+        <article class="card card-accent-mayores">
+          <span class="badge badge-danger">Perfil 3 · Accesibilidad AAA</span>
+          <h3>Personas Mayores</h3>
+          <p>
+            Interfaz de lectura ampliada, alto contraste, pasos simples y rutas seguras con veredas amplias, sombra y bancas.
+          </p>
+          <ul class="step-list">
+            <li><strong>Antes:</strong> Ruta plana paso a paso y verificación de clima.</li>
+            <li><strong>Durante:</strong> Cruces seguros, próxima banca y botón de ayuda.</li>
+            <li><strong>Al llegar:</strong> Confirmación clara y aviso rápido a familiar.</li>
+          </ul>
+          <a class="btn" href="personas-mayores.html">Entrar a Personas Mayores</a>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>Ciudad en Movimiento</strong> · Implementación UX/UI en HTML5 y CSS3 · Regla 60 % blanco, 30 % gris y 10 % verde · Accesibilidad WCAG.
+    </div>
+  </footer>
+</body>
+</html>

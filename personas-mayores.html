@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personas Mayores | Ciudad en Movimiento</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="theme-mayores">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">CM</span>
+        <span>Ciudad en Movimiento</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Inicio</a></li>
+          <li><a class="nav-link" href="ruta-saludable.html">Ruta Saludable</a></li>
+          <li><a class="nav-link" href="salida-trabajo.html">Salida del Trabajo</a></li>
+          <li><a class="nav-link" href="personas-mayores.html" aria-current="page">Personas Mayores</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <span class="eyebrow">Perfil 3 · Letra grande y rutas seguras</span>
+        <h1>Acompañamiento tranquilo paso a paso</h1>
+        <p>Te guiamos por calles planas, veredas amplias, lugares con sombra y bancas para descansar cuando lo necesites.</p>
+      </div>
+    </section>
+
+    <aside class="help-banner" aria-label="Asistencia rápida">
+      <p>¿Necesitas ayuda durante tu camino? Puedes avisar a un familiar o a asistencia ciudadana en un toque.</p>
+      <details class="action-feedback">
+        <summary class="btn btn-danger">Necesito ayuda ahora</summary>
+        <p class="feedback-msg feedback-alert">
+          Contacto de emergencia listo: Llamar a Familiar (María) o Central de Ayuda 105 con tu ubicación actual.
+        </p>
+      </details>
+    </aside>
+
+    <section class="journey-section" aria-label="Etapas para personas mayores">
+      <input type="radio" name="etapa-mayores" id="tab-antes" class="tab-input" checked>
+      <input type="radio" name="etapa-mayores" id="tab-durante" class="tab-input">
+      <input type="radio" name="etapa-mayores" id="tab-llegada" class="tab-input">
+
+      <div class="tab-bar" role="tablist" aria-label="Momentos del recorrido">
+        <label for="tab-antes" class="tab-btn">1. Antes <small>Preparar salida</small></label>
+        <label for="tab-durante" class="tab-btn">2. Durante <small>Guía paso a paso</small></label>
+        <label for="tab-llegada" class="tab-btn">3. Al llegar <small>Avisar que llegué</small></label>
+      </div>
+
+      <!-- ETAPA 1: ANTES -->
+      <div class="tab-panel panel-antes">
+        <div class="card">
+          <h2>Antes de salir: revisa tu ruta cómoda</h2>
+          <p><strong>Destino elegido:</strong> Centro de Salud San José (14 minutos a paso tranquilo)</p>
+          <ul class="step-list">
+            <li><strong>Calle plana y sin escaleras:</strong> Veredas anchas con rampas en todas las esquinas.</li>
+            <li><strong>Descanso asegurado:</strong> Hay 3 bancas con sombra durante el camino.</li>
+            <li><strong>Clima de hoy:</strong> 20 °C templado, sin lluvia. Recomendado llevar agua.</li>
+          </ul>
+          <details class="action-feedback">
+            <summary class="btn">Empezar mi recorrido seguro</summary>
+            <p class="feedback-msg">Todo listo. Toca el botón "2. Durante" arriba para ver las indicaciones grandes.</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- ETAPA 2: DURANTE -->
+      <div class="tab-panel panel-durante">
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-ok">Vas por buen camino · Sin apuros</span>
+            <h2>Indicación actual</h2>
+            <ul class="step-list">
+              <li><strong>Paso actual:</strong> Camina despacio 1 cuadra hacia adelante por la vereda de la farmacia.</li>
+              <li><strong>Próximo cruce seguro:</strong> Semáforo con sonido y tiempo largo en la esquina (a 70 metros).</li>
+              <li><strong>Lugar para sentarte:</strong> Banca con sombra frente a la panadería (a 90 metros).</li>
+            </ul>
+
+            <p><strong>Avance:</strong> Ya recorriste la mitad del camino (faltan 7 minutos).</p>
+            <div class="progress-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Mitad del camino recorrido">
+              <div class="progress-fill" style="width: 50%;"></div>
+            </div>
+
+            <details class="action-feedback">
+              <summary class="btn btn-outline">Quiero descansar unos minutos</summary>
+              <p class="feedback-msg">Recorrido pausado. Tómate tu tiempo en la banca más cercana; el camino sigue aquí esperándote.</p>
+            </details>
+          </div>
+
+          <div class="card">
+            <h3>Tu camino en línea recta</h3>
+            <div class="map-box">
+              <img src="assets/img/mapa-personas-mayores.svg" alt="Mapa sencillo en línea recta mostrando Inicio, Semáforo a 70 metros, Banca con sombra a 90 metros y Centro de Salud">
+            </div>
+            <p>Vereda continua, sin escaleras y con sombra en el tramo de descanso.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ETAPA 3: AL LLEGAR -->
+      <div class="tab-panel panel-llegada">
+        <div class="card">
+          <span class="badge badge-ok">Llegada completada</span>
+          <h2>Ya llegaste al Centro de Salud San José</h2>
+          <p>La entrada principal con rampa está justo frente a ti. Lo hiciste muy bien.</p>
+
+          <div class="badge-row">
+            <details class="action-feedback">
+              <summary class="btn">Avisar a mi familiar que ya llegué</summary>
+              <p class="feedback-msg">Mensaje preparado para María: "Hola, ya llegué bien al Centro de Salud San José".</p>
+            </details>
+            <a class="btn btn-outline" href="index.html">Volver al inicio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Ciudad en Movimiento · Perfil 3: Personas Mayores (Contraste AAA y lectura ampliada)</div>
+  </footer>
+</body>
+</html>
